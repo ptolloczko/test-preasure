@@ -1,0 +1,58 @@
+<ui-card>
+  <ui-card-header>
+    <ui-card-title>New Reading</ui-card-title>
+    <ui-card-description>Log a new blood pressure measurement.</ui-card-description>
+  </ui-card-header>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <ui-card-content class="space-y-5">
+
+      <!-- Systolic / Diastolic -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <ui-label for="systolic">Systolic <span class="text-muted-foreground">(mmHg)</span></ui-label>
+          <ui-input id="systolic" type="number" placeholder="120" formControlName="systolic" />
+          @if (hasError('systolic')) {
+            <p class="text-xs text-destructive">{{ errorMessage('systolic') }}</p>
+          }
+        </div>
+        <div class="space-y-1.5">
+          <ui-label for="diastolic">Diastolic <span class="text-muted-foreground">(mmHg)</span></ui-label>
+          <ui-input id="diastolic" type="number" placeholder="80" formControlName="diastolic" />
+          @if (hasError('diastolic')) {
+            <p class="text-xs text-destructive">{{ errorMessage('diastolic') }}</p>
+          }
+        </div>
+      </div>
+
+      <!-- Pulse -->
+      <div class="space-y-1.5">
+        <ui-label for="pulse">Pulse <span class="text-muted-foreground">(bpm)</span></ui-label>
+        <ui-input id="pulse" type="number" placeholder="70" formControlName="pulse" class="max-w-[160px]" />
+        @if (hasError('pulse')) {
+          <p class="text-xs text-destructive">{{ errorMessage('pulse') }}</p>
+        }
+      </div>
+
+      <!-- Notes -->
+      <div class="space-y-1.5">
+        <ui-label for="notes">Notes <span class="text-muted-foreground">(optional)</span></ui-label>
+        <textarea
+          id="notes"
+          formControlName="notes"
+          rows="2"
+          placeholder="e.g. After exercise, feeling relaxed…"
+          class="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-none"
+        ></textarea>
+        @if (hasError('notes')) {
+          <p class="text-xs text-destructive">{{ errorMessage('notes') }}</p>
+        }
+      </div>
+
+    </ui-card-content>
+
+    <ui-card-footer>
+      <ui-button>Save reading</ui-button>
+    </ui-card-footer>
+  </form>
+</ui-card>

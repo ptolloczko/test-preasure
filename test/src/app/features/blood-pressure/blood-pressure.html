@@ -1,0 +1,57 @@
+<div class="min-h-screen bg-background">
+
+  <!-- Header -->
+  <header class="border-b border-border bg-background">
+    <div class="container mx-auto max-w-5xl px-6 py-4 flex items-center gap-3">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+        <svg class="h-4 w-4 text-primary-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base font-semibold leading-none">Blood Pressure</h1>
+        <p class="mt-0.5 text-xs text-muted-foreground">Track and monitor your readings</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page content -->
+  <main class="container mx-auto max-w-5xl px-6 py-8 space-y-8">
+
+    <!-- Summary strip -->
+    @if (readings().length > 0) {
+      <div class="grid grid-cols-3 gap-4">
+        <div class="rounded-lg border border-border bg-card p-4 text-center">
+          <p class="text-2xl font-bold tabular-nums">{{ readings()[0].systolic }}/{{ readings()[0].diastolic }}</p>
+          <p class="mt-1 text-xs text-muted-foreground">Latest (mmHg)</p>
+        </div>
+        <div class="rounded-lg border border-border bg-card p-4 text-center">
+          <p class="text-2xl font-bold tabular-nums">{{ readings()[0].pulse }}</p>
+          <p class="mt-1 text-xs text-muted-foreground">Latest pulse (bpm)</p>
+        </div>
+        <div class="rounded-lg border border-border bg-card p-4 text-center">
+          <p class="text-2xl font-bold tabular-nums">{{ readings().length }}</p>
+          <p class="mt-1 text-xs text-muted-foreground">Total readings</p>
+        </div>
+      </div>
+    }
+
+    <!-- Form -->
+    <app-reading-form (submitted)="onReadingSubmitted($event)" />
+
+    <ui-separator />
+
+    <!-- List -->
+    <app-reading-list [readings]="readings()" (deleted)="onReadingDeleted($event)" />
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-border mt-16">
+    <div class="container mx-auto max-w-5xl px-6 py-6 flex items-center justify-between text-xs text-muted-foreground">
+      <span>Blood Pressure Tracker</span>
+      <span>Data stored locally in your browser</span>
+    </div>
+  </footer>
+
+</div>

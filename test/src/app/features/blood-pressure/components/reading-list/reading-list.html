@@ -1,0 +1,79 @@
+<ui-card>
+  <ui-card-header>
+    <ui-card-title>History</ui-card-title>
+    <ui-card-description>{{ readings().length }} reading{{ readings().length !== 1 ? 's' : '' }} recorded.</ui-card-description>
+  </ui-card-header>
+
+  <ui-card-content class="p-0">
+    @if (readings().length === 0) {
+      <div class="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
+        <svg class="mb-3 h-10 w-10 opacity-30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+          <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+        </svg>
+        <p class="text-sm">No readings yet. Add your first one above.</p>
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-border bg-muted/40">
+              <th class="px-6 py-3 text-left font-medium text-muted-foreground">Date &amp; Time</th>
+              <th class="px-4 py-3 text-right font-medium text-muted-foreground">Systolic</th>
+              <th class="px-4 py-3 text-right font-medium text-muted-foreground">Diastolic</th>
+              <th class="px-4 py-3 text-right font-medium text-muted-foreground">Pulse</th>
+              <th class="px-4 py-3 text-left font-medium text-muted-foreground">Status</th>
+              <th class="px-4 py-3 text-left font-medium text-muted-foreground">Notes</th>
+              <th class="px-4 py-3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (reading of readings(); track reading.id) {
+              <tr class="border-b border-border last:border-0 hover:bg-muted/20 transition-colors">
+                <td class="px-6 py-4 text-muted-foreground whitespace-nowrap">
+                  {{ reading.recordedAt | date: 'MMM d, y' }}<br />
+                  <span class="text-xs">{{ reading.recordedAt | date: 'HH:mm' }}</span>
+                </td>
+                <td class="px-4 py-4 text-right font-semibold tabular-nums">
+                  {{ reading.systolic }}
+                  <span class="text-xs font-normal text-muted-foreground">mmHg</span>
+                </td>
+                <td class="px-4 py-4 text-right font-semibold tabular-nums">
+                  {{ reading.diastolic }}
+                  <span class="text-xs font-normal text-muted-foreground">mmHg</span>
+                </td>
+                <td class="px-4 py-4 text-right tabular-nums">
+                  {{ reading.pulse }}
+                  <span class="text-xs text-muted-foreground">bpm</span>
+                </td>
+                <td class="px-4 py-4">
+                  <ui-badge [variant]="categoryVariant(reading)">{{ categoryLabel(reading) }}</ui-badge>
+                </td>
+                <td class="px-4 py-4 max-w-[200px] truncate text-muted-foreground">
+                  {{ reading.notes || '—' }}
+                </td>
+                <td class="px-4 py-4">
+                  <ui-button
+                    variant="ghost"
+                    size="sm"
+                    class="text-muted-foreground hover:text-destructive"
+                    (click)="deleted.emit(reading.id)"
+                    aria-label="Delete reading"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="3 6 5 6 21 6"/>
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                      <path d="M10 11v6M14 11v6"/>
+                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                    </svg>
+                  </ui-button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </ui-card-content>
+</ui-card>
